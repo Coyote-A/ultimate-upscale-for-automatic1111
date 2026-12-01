@@ -48,6 +48,8 @@ More on [wiki page](https://github.com/Coyote-A/ultimate-upscale-for-automatic11
 
 # API Usage
 
+Send `script_name`, `script_args`, and `init_images` at the top level of a `POST /sdapi/v1/img2img` request. Ultimate SD Upscale is a selectable script, so don't put it in `alwayson_scripts`.
+
 ```javascript
 {
 "script_name" : "ultimate sd upscale",
@@ -73,19 +75,7 @@ More on [wiki page](https://github.com/Coyote-A/ultimate-upscale-for-automatic11
 ]
 }
 ```
-upscaler_index
-| Value         |  |
-|:-------------:| -----:|
-| 0 | None |
-| 1 | Lanczos |
-| 2 | Nearest |
-| 3 | ESRGAN_4x |
-| 4 | LDSR |
-| 5 | R-ESRGAN_4x+ |
-| 6 | R-ESRGAN 4x+ Anime6B |
-| 7 | ScuNET GAN |
-| 8 | ScuNET PSNR |
-| 9 | SwinIR 4x |
+`upscaler_index` is the zero-based position in `GET /sdapi/v1/upscalers`. Use the list from the WebUI instance that will run the request; installing or removing models can change the order.
 
 redraw_mode
 | Value         |  |
@@ -93,6 +83,8 @@ redraw_mode
 | 0 | Linear |
 | 1 | Chess |
 | 2 | None |
+
+`seams_fix_mask_blur` is a blur radius in pixels. The UI accepts values from 0 to 64; its default is 4.
 
 seams_fix_type
 | Value         |  |
@@ -102,10 +94,13 @@ seams_fix_type
 | 2 | Half tile offset pass |
 | 3 | Half tile offset pass + intersections |
 
-seams_fix_type
+target_size_type
 | Value         |  |
 |:-------------:| -----:|
-| 0 | From img2img2 settings |
+| 0 | From img2img settings |
 | 1 | Custom size |
 | 2 | Scale from image size |
 
+`Scale from image size` rounds each output dimension up to a multiple of 64. `Custom size` uses `custom_width` and `custom_height` instead of `custom_scale`.
+
+The two `save_*` flags control disk output. When seams fix is enabled, the response returns both stages. Use the last entry in `images` for the final result.
