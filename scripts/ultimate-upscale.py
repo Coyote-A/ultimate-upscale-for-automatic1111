@@ -26,7 +26,14 @@ class USDUpscaler():
         self.p:StableDiffusionProcessing = p
         self.image:Image = image
         self.scale_factor = math.ceil(max(p.width, p.height) / max(image.width, image.height))
-        self.upscaler = shared.sd_upscalers[upscaler_index]
+        try:
+            self.upscaler = shared.sd_upscalers[upscaler_index]
+        except IndexError as exc:
+            raise IndexError(
+                f"Invalid upscaler index {upscaler_index}; the current list contains "
+                f"{len(shared.sd_upscalers)} upscalers. Select an upscaler again in the UI, "
+                "or for API requests check GET /sdapi/v1/upscalers on this WebUI instance."
+            ) from exc
         self.redraw = USDURedraw()
         self.redraw.save = save_redraw
         self.redraw.tile_width = tile_width if tile_width > 0 else tile_height
