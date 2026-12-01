@@ -50,6 +50,8 @@ More on [wiki page](https://github.com/Coyote-A/ultimate-upscale-for-automatic11
 
 Send `script_name`, `script_args`, and `init_images` at the top level of a `POST /sdapi/v1/img2img` request. Ultimate SD Upscale is a selectable script, so don't put it in `alwayson_scripts`.
 
+Script fields only; add `init_images` with your base64-encoded input to the request.
+
 ```javascript
 {
 "script_name" : "ultimate sd upscale",
@@ -84,7 +86,7 @@ redraw_mode
 | 1 | Chess |
 | 2 | None |
 
-`seams_fix_mask_blur` is a blur radius in pixels. The UI accepts values from 0 to 64; its default is 4.
+`seams_fix_mask_blur` controls mask blur in the two half-tile modes. The UI accepts integers from 0 to 64 and defaults to 4.
 
 seams_fix_type
 | Value         |  |
@@ -103,4 +105,4 @@ target_size_type
 
 `Scale from image size` rounds each output dimension up to a multiple of 64. `Custom size` uses `custom_width` and `custom_height` instead of `custom_scale`.
 
-The two `save_*` flags control disk output. When seams fix is enabled, the response returns both stages. Use the last entry in `images` for the final result.
+The two `save_*` flags control disk output. When seams fix is enabled, the response includes both stages by default. Use the last entry in `images` for the final result. If you send `send_images: false`, the `images` array is empty.
